@@ -1,37 +1,62 @@
 {
-  "name": "Bun",
+  "name": "Bun + Pi Agent",
   "build": {
     "dockerfile": "Dockerfile"
   },
+  // User
   "remoteUser": "dev",
-  "runArgs": [
-    "--cap-drop=ALL"
-  ],
-  "securityOpt": [
-    "no-new-privileges"
-  ],
+  "updateRemoteUserUID": true,
+  // Container lifecycle
   "init": true,
+  "shutdownAction": "none",
+  // Security
+  "runArgs": [
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges:true"
+  ],
+  // Initialize persistent project state on host
+  "initializeCommand": [
+    "mkdir",
+    "-p",
+    "/srv/pi/projects/${localWorkspaceFolderBasename}/agent",
+    "/srv/herdr-proxy/${localWorkspaceFolderBasename}"
+  ],
+  // Container-wide environment
+  "containerEnv": {
+    "PI_CODING_AGENT_DIR": "/home/dev/.pi/agent",
+    "BUN_INSTALL": "/home/dev/.bun",
+    "HISTFILE": "/home/dev/.local/state/bash/history",
+    "HISTSIZE": "10000",
+    "HISTFILESIZE": "20000"
+  },
+  // VS Code environment
   "remoteEnv": {
-    "SSH_AUTH_SOCK": "/ssh-agent"
+    "PATH": "/home/dev/.bun/bin:${containerEnv:PATH}"
   },
   "mounts": [
-    // SSH Agent
-    "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind",
-    // OpenCode Global Config
-    "source=/srv/opencode/${localEnv:USER}/config/opencode.jsonc,target=/home/dev/.config/opencode/opencode.jsonc,type=bind,readonly",
-    // OpenCode Global Skills
-    "source=/srv/opencode/${localEnv:USER}/config/skills,target=/home/dev/.config/opencode/skills,type=bind,readonly",
-    // Shared Secrets
-    "source=/srv/opencode/${localEnv:USER}/secrets,target=/run/opencode-secrets,type=bind,readonly",
-    // OpenCode Project Data
-    "source=/srv/opencode/${localEnv:USER}/projects/${localWorkspaceFolderBasename}/data,target=/home/dev/.local/share/opencode,type=bind",
-    // Bun Cache
+    // Pi persistent project state
+    "source=/srv/pi/projects/${localWorkspaceFolderBasename}/agent,target=/home/dev/.pi/agent,type=bind",
+    // Pi Global Coding Rules
+    "source=/srv/pi/config/AGENTS.md,target=/home/dev/.pi/agent/AGENTS.md,type=bind,readonly",
+    // Pi Global Skills
+    "source=/srv/pi/skills,target=/home/dev/.pi/agent/skills,type=bind,readonly",
+    // Pi Global Prompt Templates
+    "source=/srv/pi/prompts,target=/home/dev/.pi/agent/prompts,type=bind,readonly",
+    // Pi Global Extensions
+    "source=/srv/pi/extensions,target=/home/dev/.pi/agent/extensions,type=bind,readonly",
+    // Pi Global Themes
+    "source=/srv/pi/themes,target=/home/dev/.pi/agent/themes,type=bind,readonly",
+    // Pi Shared Secrets
+    "source=/srv/pi/secrets,target=/run/pi-secrets,type=bind,readonly",
+    // Restricted Herdr socket directory
+    "source=/srv/herdr-proxy/${localWorkspaceFolderBasename},target=/run/herdr-proxy,type=bind,readonly",
+    // Persistent Bun Cache
     {
       "source": "${devcontainerId}-bun-install-cache",
       "target": "/home/dev/.bun/install/cache",
       "type": "volume"
     },
-    // Bash History
+    // Persistent Bash History
     {
       "source": "${devcontainerId}-bash-history",
       "target": "/home/dev/.local/state/bash",
@@ -44,7 +69,8 @@
         "oven.bun-vscode"
       ],
       "settings": {
-        "bun.runtime": "/usr/local/bin/bun"
+        "bun.runtime": "/usr/local/bin/bun",
+        "terminal.integrated.defaultProfile.linux": "bash"
       }
     }
   }

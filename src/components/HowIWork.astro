@@ -13,9 +13,9 @@ const t = ui[lang];
 
 const approachIcons: IconName[] = ['sparkles', 'terminal', 'compass'];
 const accentColors = [
-  'from-indigo-500/20 to-violet-500/10 text-indigo-600 dark:text-indigo-400',
-  'from-cyan-500/20 to-blue-500/10 text-cyan-600 dark:text-cyan-400',
-  'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400',
+  'from-vivid-blue/20 to-vivid-purple/10 text-vivid-blue',
+  'from-vivid-turquoise/20 to-vivid-blue/10 text-vivid-turquoise',
+  'from-vivid-green/20 to-vivid-turquoise/10 text-vivid-green',
 ];
 ---
 
@@ -34,12 +34,12 @@ const accentColors = [
         <article
           data-tilt
           style={`--reveal-delay: ${i * 110}ms;`}
-          class="group reveal spotlight-card flex flex-col justify-between rounded-3xl border border-line bg-surface-2 p-7 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5"
+          class="group reveal spotlight-card flex flex-col justify-between rounded-3xl border border-line bg-surface-2 p-7 shadow-sm hover:shadow-xl hover:shadow-vivid-blue/5"
         >
           <!-- Large Background Step Number Watermark -->
           <span
             aria-hidden="true"
-            class="pointer-events-none absolute -top-3 right-4 select-none font-display text-7xl font-bold tracking-tighter text-slate-900/[0.04] transition-all duration-300 group-hover:scale-110 group-hover:text-indigo-500/10 dark:text-white/[0.04] dark:group-hover:text-indigo-400/15"
+            class="pointer-events-none absolute -top-3 right-4 select-none font-display text-7xl font-bold tracking-tighter text-black/[0.04] transition-all duration-300 group-hover:scale-110 group-hover:text-vivid-blue/10 dark:text-white/[0.04] dark:group-hover:text-vivid-blue/15"
           >
             {`0${i + 1}`}
           </span>
@@ -56,7 +56,7 @@ const accentColors = [
               </span>
             </div>
 
-            <h3 class="mt-6 font-display text-xl font-bold text-ink transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
+            <h3 class="mt-6 font-display text-xl font-bold text-ink transition-colors group-hover:text-vivid-blue">
               {item.title[lang]}
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-ink-3">
@@ -65,7 +65,7 @@ const accentColors = [
           </div>
 
           <div class="mt-6 flex items-center gap-2 pt-4 border-t border-line">
-            <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-vivid-blue"></span>
             <span class="font-mono text-xs text-ink-4">
               {i === 0
                 ? lang === 'th'

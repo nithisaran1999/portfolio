@@ -11,13 +11,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = resolve(root, 'public');
 
 // Single source of truth for the brand mark.
-// Gradient matches the site's `text-gradient` (indigo -> cyan).
+// Gradient uses the Bearded Theme Vivid palette (blue -> turquoise).
 const MARK = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#0891b2"/>
+      <stop offset="0" stop-color="#28A9FF"/>
+      <stop offset="1" stop-color="#14E5D4"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#brand)"/>
@@ -63,8 +63,8 @@ async function main() {
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#0b0f1a',
-    theme_color: '#0b0f1a',
+    background_color: '#141417',
+    theme_color: '#141417',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

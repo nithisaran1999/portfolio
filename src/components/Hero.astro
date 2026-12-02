@@ -31,13 +31,13 @@ const cyclingTags =
   <!-- Decorative glowing mesh background -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
     <div
-      class="absolute -top-36 right-[-8%] h-[32rem] w-[32rem] rounded-full bg-indigo-600/20 blur-3xl animate-float dark:bg-indigo-500/25"
+      class="absolute -top-36 right-[-8%] h-[32rem] w-[32rem] rounded-full bg-vivid-blue/20 blur-3xl animate-float dark:bg-vivid-blue/25"
     ></div>
     <div
-      class="absolute top-1/3 left-[-8%] h-[26rem] w-[26rem] rounded-full bg-cyan-500/15 blur-3xl animate-float-slow dark:bg-cyan-500/15"
+      class="absolute top-1/3 left-[-8%] h-[26rem] w-[26rem] rounded-full bg-vivid-turquoise/15 blur-3xl animate-float-slow"
     ></div>
     <div
-      class="absolute bottom-[-12%] right-1/4 h-[22rem] w-[22rem] rounded-full bg-violet-500/15 blur-3xl animate-pulse-glow"
+      class="absolute bottom-[-12%] right-1/4 h-[22rem] w-[22rem] rounded-full bg-vivid-purple/15 blur-3xl animate-pulse-glow"
     ></div>
     <div
       class="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.07)_1px,transparent_1px)] bg-[size:52px_52px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black,transparent)]"
@@ -47,10 +47,10 @@ const cyclingTags =
   <div class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.95fr] lg:gap-10">
     <!-- Left Column: Intro & CTA -->
     <div class="animate-fade-up">
-      <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-700 shadow-xs backdrop-blur-md dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+      <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-vivid-green/25 bg-vivid-green/10 px-4 py-1.5 text-sm font-medium text-vivid-green shadow-xs backdrop-blur-md">
         <span class="relative flex h-2.5 w-2.5">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-vivid-green opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-vivid-green"></span>
         </span>
         {t.hero.badge}
       </div>
@@ -67,12 +67,12 @@ const cyclingTags =
       </div>
 
       <!-- Dynamic cycling specialty pill -->
-      <div class="mt-4 inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2/80 px-3.5 py-2 font-mono text-xs font-medium text-indigo-600 shadow-xs backdrop-blur-md sm:text-sm dark:text-indigo-300">
-        <Icon name="sparkles" class="h-4 w-4 shrink-0 text-indigo-500 dark:text-indigo-400" />
+      <div class="mt-4 inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2/80 px-3.5 py-2 font-mono text-xs font-medium text-vivid-blue shadow-xs backdrop-blur-md sm:text-sm">
+        <Icon name="sparkles" class="h-4 w-4 shrink-0 text-vivid-blue" />
         <span data-hero-rotator data-phrases={JSON.stringify(cyclingTags)} class="transition-opacity duration-300">
           {cyclingTags[0]}
         </span>
-        <span class="inline-block h-4 w-0.5 animate-pulse bg-indigo-500 dark:bg-indigo-400"></span>
+        <span class="inline-block h-4 w-0.5 animate-pulse bg-vivid-blue"></span>
       </div>
 
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-3">
@@ -82,14 +82,14 @@ const cyclingTags =
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <a
           href="#projects"
-          class="btn-glow inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40"
+          class="btn-glow inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-vivid-blue via-vivid-purple to-vivid-salmon px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-vivid-blue/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-vivid-blue/40"
         >
           {t.hero.viewWork}
           <Icon name="arrow-down" class="h-4 w-4 animate-bounce-soft" />
         </a>
         <a
           href="#contact"
-          class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2/80 px-6 py-3.5 text-sm font-semibold text-ink-2 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-ink dark:hover:text-white"
+          class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2/80 px-6 py-3.5 text-sm font-semibold text-ink-2 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-vivid-blue/40 hover:bg-vivid-blue/5 hover:text-ink dark:hover:text-white"
         >
           {t.hero.getInTouch}
           <Icon name="arrow-up-right" class="h-4 w-4 text-ink-3" />
@@ -98,7 +98,7 @@ const cyclingTags =
 
       <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-line pt-6">
         <span class="inline-flex items-center gap-2 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium text-ink-3 ring-1 ring-slate-900/5 dark:ring-white/10">
-          <Icon name="location" class="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+          <Icon name="location" class="h-4 w-4 text-vivid-blue" />
           {site.location[lang]}
         </span>
         <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
@@ -110,7 +110,7 @@ const cyclingTags =
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                class="inline-flex items-center justify-center rounded-xl border border-line bg-surface-2/70 p-2.5 text-ink-3 transition-all hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300"
+                class="inline-flex items-center justify-center rounded-xl border border-line bg-surface-2/70 p-2.5 text-ink-3 transition-all hover:-translate-y-0.5 hover:border-vivid-blue/40 hover:bg-vivid-blue/10 hover:text-vivid-blue"
               >
                 <Icon name={social.icon} class="h-5 w-5" />
               </a>
@@ -125,19 +125,19 @@ const cyclingTags =
       <!-- Glow behind terminal -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/25 via-violet-500/20 to-cyan-400/25 blur-2xl"
+        class="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-vivid-blue/25 via-vivid-purple/20 to-vivid-turquoise/25 blur-2xl"
       ></div>
 
       <!-- Floating Badge Top Right -->
       <div class=" absolute -top-5 right-4 z-20 hidden items-center gap-2.5 rounded-2xl border border-line bg-surface-2/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:flex animate-float">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-vivid-blue/15 text-vivid-blue">
           <Icon name="zap" class="h-4 w-4" />
         </span>
         <div>
           <p class="text-xs font-semibold text-ink">
             {lang === 'th' ? 'ทำงานได้เร็วขึ้น' : 'Iteration Speed'}
           </p>
-          <p class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+          <p class="font-mono text-[11px] text-vivid-green">
             ⚡ 3x Faster with AI Agents
           </p>
         </div>
@@ -145,19 +145,19 @@ const cyclingTags =
 
       <div
         data-tilt
-        class="spotlight-card overflow-hidden rounded-3xl border border-slate-800/80 bg-[#0b101e]/95 text-slate-200 shadow-2xl shadow-indigo-950/40 backdrop-blur-xl"
+        class="spotlight-card overflow-hidden rounded-3xl border border-[#060607] bg-[#141417]/95 text-[#c5c5cb] shadow-2xl shadow-vivid-blue/10 backdrop-blur-xl"
       >
-        <div class="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/70 px-5 py-3.5">
+        <div class="flex items-center justify-between border-b border-[#060607] bg-[#0f0f11]/70 px-5 py-3.5">
           <div class="flex items-center gap-2">
-            <span class="h-3 w-3 rounded-full bg-rose-500/85"></span>
-            <span class="h-3 w-3 rounded-full bg-amber-400/85"></span>
-            <span class="h-3 w-3 rounded-full bg-emerald-500/85"></span>
+            <span class="h-3 w-3 rounded-full bg-[#ff478d]/85"></span>
+            <span class="h-3 w-3 rounded-full bg-[#ffb638]/85"></span>
+            <span class="h-3 w-3 rounded-full bg-[#42dd76]/85"></span>
           </div>
-          <div class="flex items-center gap-2 rounded-lg bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">
-            <Icon name="terminal" class="h-3.5 w-3.5 text-indigo-400" />
+          <div class="flex items-center gap-2 rounded-lg bg-[#202025]/80 px-3 py-1 font-mono text-xs text-[#aaaab3]">
+            <Icon name="terminal" class="h-3.5 w-3.5 text-[#28a9ff]" />
             <span>fastfetch</span>
           </div>
-          <span class="font-mono text-[10px] font-semibold text-emerald-400">READY</span>
+          <span class="font-mono text-[10px] font-semibold text-[#42dd76]">READY</span>
         </div>
 
         <div class="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 p-5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-6 sm:p-6">
@@ -167,45 +167,45 @@ const cyclingTags =
             width="725"
             height="408"
             fetchpriority="high"
-            class="aspect-square w-full rounded-2xl border border-slate-700 object-cover shadow-lg"
+            class="aspect-square w-full rounded-2xl border border-[#50505a] object-cover shadow-lg"
           />
           <div class="min-w-0 font-mono text-[11px] leading-5 sm:text-xs sm:leading-6">
-            <p class="truncate font-bold text-fuchsia-300">{site.name}@portfolio</p>
-            <p class="mb-2 text-slate-500">--------------------</p>
+            <p class="truncate font-bold text-[#e66dff]">{site.name}@portfolio</p>
+            <p class="mb-2 text-[#50505a]">--------------------</p>
             <dl class="space-y-1">
               <div class="flex gap-2">
-                <dt class="text-cyan-300">Role:</dt>
-                <dd class="min-w-0 truncate text-slate-300">{site.role[lang]}</dd>
+                <dt class="text-[#14e5d4]">Role:</dt>
+                <dd class="min-w-0 truncate text-[#aaaab3]">{site.role[lang]}</dd>
               </div>
               <div class="flex gap-2">
-                <dt class="text-cyan-300">Focus:</dt>
-                <dd class="min-w-0 truncate text-slate-300">Full-Stack · AI</dd>
+                <dt class="text-[#14e5d4]">Focus:</dt>
+                <dd class="min-w-0 truncate text-[#aaaab3]">Full-Stack · AI</dd>
               </div>
               <div class="flex gap-2">
-                <dt class="text-cyan-300">Stack:</dt>
-                <dd class="min-w-0 truncate text-slate-300">Astro · TypeScript</dd>
+                <dt class="text-[#14e5d4]">Stack:</dt>
+                <dd class="min-w-0 truncate text-[#aaaab3]">Astro · TypeScript</dd>
               </div>
               <div class="flex gap-2">
-                <dt class="text-cyan-300">Location:</dt>
-                <dd class="min-w-0 truncate text-slate-300">{site.location[lang]}</dd>
+                <dt class="text-[#14e5d4]">Location:</dt>
+                <dd class="min-w-0 truncate text-[#aaaab3]">{site.location[lang]}</dd>
               </div>
             </dl>
           </div>
         </div>
 
-        <div aria-hidden="true" class="flex gap-1 border-t border-slate-800/80 px-5 py-3">
-          <span class="h-2 w-6 rounded-sm bg-slate-500"></span>
-          <span class="h-2 w-6 rounded-sm bg-rose-400"></span>
-          <span class="h-2 w-6 rounded-sm bg-emerald-400"></span>
-          <span class="h-2 w-6 rounded-sm bg-amber-300"></span>
-          <span class="h-2 w-6 rounded-sm bg-indigo-400"></span>
-          <span class="h-2 w-6 rounded-sm bg-cyan-300"></span>
+        <div aria-hidden="true" class="flex gap-1 border-t border-[#060607] px-5 py-3">
+          <span class="h-2 w-6 rounded-sm bg-[#50505a]"></span>
+          <span class="h-2 w-6 rounded-sm bg-[#ff478d]"></span>
+          <span class="h-2 w-6 rounded-sm bg-[#42dd76]"></span>
+          <span class="h-2 w-6 rounded-sm bg-[#ffb638]"></span>
+          <span class="h-2 w-6 rounded-sm bg-[#28a9ff]"></span>
+          <span class="h-2 w-6 rounded-sm bg-[#14e5d4]"></span>
         </div>
       </div>
 
       <!-- Floating Badge Bottom Left -->
       <div class="absolute -bottom-5 left-4 z-20 hidden items-center gap-2.5 rounded-2xl border border-line bg-surface-2/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:flex animate-float-slow">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-vivid-turquoise/15 text-vivid-turquoise">
           <Icon name="shield-check" class="h-4 w-4" />
         </span>
         <div>

@@ -34,7 +34,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#070b14" />
+    <meta name="theme-color" content="#f4f4f4" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,14 +57,17 @@ const {
         var dark = stored ? stored === 'dark' : prefersDark;
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.classList.add('js');
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', dark ? '#141417' : '#f4f4f4');
       })();
     </script>
   </head>
-  <body class="relative min-h-screen bg-surface text-ink-2 antialiased selection:bg-indigo-500/30">
+  <body class="relative min-h-screen bg-surface text-ink-2 antialiased selection:bg-vivid-blue/30">
     <!-- Subtle ambient global background glows -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
-      <div class="absolute -top-48 left-1/4 h-96 w-96 rounded-full bg-indigo-500/[0.04] blur-3xl dark:bg-indigo-500/[0.07]"></div>
-      <div class="absolute top-1/2 right-10 h-96 w-96 rounded-full bg-cyan-500/[0.04] blur-3xl dark:bg-cyan-500/[0.06]"></div>
+      <div class="absolute -top-48 left-1/4 h-96 w-96 rounded-full bg-vivid-blue/[0.06] blur-3xl dark:bg-vivid-blue/[0.09]"></div>
+      <div class="absolute top-1/2 right-10 h-96 w-96 rounded-full bg-vivid-turquoise/[0.05] blur-3xl dark:bg-vivid-turquoise/[0.07]"></div>
     </div>
 
     <Header lang={lang} />
@@ -78,7 +81,7 @@ const {
       type="button"
       data-back-to-top
       aria-label={lang === 'th' ? 'กลับด้านบน' : 'Back to top'}
-      class="fixed right-6 bottom-6 z-40 flex h-11 w-11 translate-y-16 items-center justify-center rounded-2xl border border-line bg-surface-2/85 text-ink-2 opacity-0 shadow-lg shadow-black/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:bg-indigo-500 hover:text-white hover:shadow-indigo-500/25 pointer-events-none dark:shadow-black/40"
+      class="fixed right-6 bottom-6 z-40 flex h-11 w-11 translate-y-16 items-center justify-center rounded-2xl border border-line bg-surface-2/85 text-ink-2 opacity-0 shadow-lg shadow-black/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-vivid-blue/40 hover:bg-vivid-blue hover:text-white hover:shadow-vivid-blue/25 pointer-events-none dark:shadow-black/40"
     >
       <Icon name="arrow-up" class="h-5 w-5" />
     </button>
