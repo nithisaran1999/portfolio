@@ -6,6 +6,14 @@ export type Lang = 'en' | 'th';
 
 export const defaultLang: Lang = 'en';
 
+export const getHomePath = (lang: Lang): string => (lang === 'th' ? '/th/' : '/');
+
+export const getProjectPath = (lang: Lang, slug: string): string =>
+  `${getHomePath(lang)}projects/${slug}/`;
+
+export const getHomeSectionPath = (lang: Lang, section: string): string =>
+  `${getHomePath(lang)}#${section}`;
+
 export const ui = {
   en: {
     nav: {
@@ -59,6 +67,9 @@ export const ui = {
       title: "Things I've built",
       description: 'A selection of projects that show what I enjoy building and the problems I like to solve.',
       featured: 'Featured',
+      details: 'View details',
+      backToProjects: 'Back to projects',
+      technologies: 'Technologies',
       liveDemo: 'Live demo',
       source: 'Source',
     },
@@ -138,6 +149,9 @@ export const ui = {
       title: 'งานที่ผมเคยทำ',
       description: 'รวมบางโปรเจกต์ที่ผมเคยทำ ทั้งงานที่สนุกและโจทย์ที่ได้ลองแก้',
       featured: 'ไฮไลต์',
+      details: 'ดูรายละเอียด',
+      backToProjects: 'กลับไปที่ผลงาน',
+      technologies: 'เทคโนโลยีที่ใช้',
       liveDemo: 'ลองใช้งาน',
       source: 'ดูโค้ด',
     },

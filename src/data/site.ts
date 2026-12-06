@@ -15,6 +15,7 @@ export type BilingualText = {
 };
 
 export type Project = {
+  slug: string;
   title: BilingualText;
   description: BilingualText;
   tech: string[];
@@ -165,6 +166,7 @@ export const skills: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    slug: 'truck-weight-monitoring',
     title: {
       en: 'Truck Weight Monitoring System — Vehicle Weight Control Office',
       th: 'ระบบตรวจสอบน้ำหนักรถบรรทุก สำนักงานควบคุมน้ำหนักยานพาหนะ',
@@ -180,6 +182,7 @@ export const projects: Project[] = [
     icon: 'compass',
   },
   {
+    slug: 'diabetes-appointment-management',
     title: { en: 'Diabetes Patient Appointment & Syringe Management', th: 'ระบบนัดหมายและรับ–คืนเข็มสำหรับผู้ป่วยเบาหวาน' },
     description: {
       en: 'A web application developed during an internship at 4X-Treme to manage appointments for diabetes patients and track syringe collection and returns.',
@@ -191,6 +194,7 @@ export const projects: Project[] = [
     icon: 'layers',
   },
   {
+    slug: 'donmuang-toll-collection',
     title: { en: 'Donmuang Tollway Toll Collection System', th: 'ระบบจัดเก็บค่าผ่านทางดอนเมืองโทลล์เวย์' },
     description: {
       en: 'A toll collection program for toll booth employees to process vehicle payments on the Donmuang Tollway.',
@@ -203,6 +207,7 @@ export const projects: Project[] = [
     icon: 'cpu',
   },
   {
+    slug: 'airport-weather-reporting',
     title: {
       en: 'Airport Weather Reporting System (RTAF)',
       th: 'ระบบรายงานสภาพอากาศสนามบิน (กองข่าวอากาศ กองทัพอากาศ)',
@@ -218,6 +223,7 @@ export const projects: Project[] = [
     icon: 'cloud',
   },
   {
+    slug: 'pttep-document-center',
     title: { en: 'PTTEP-Document Center', th: 'ระบบเอกสารการเงินภายใน PTTEP' },
     description: {
       en: 'An internal financial document system for PTTEP.',
@@ -229,6 +235,7 @@ export const projects: Project[] = [
     icon: 'shield-check',
   },
   {
+    slug: 'psc-e-asset',
     title: {
       en: 'PSC E-Asset State Asset Database System',
       th: 'ระบบฐานข้อมูลสินทรัพย์ของรัฐ PSC E-Asset',

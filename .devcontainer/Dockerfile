@@ -4,21 +4,47 @@ FROM ghcr.io/bare-devcontainer/bun:1-trixie
 
 USER root
 
-# Node.js runtime for Pi Agent
+# Node.js runtime and npm
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-runtime /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 
-# Environment
-ENV PI_CODING_AGENT_DIR=/home/dev/.pi/agent
-ENV PATH="/home/dev/.pi/agent/bin:${PATH}"
+RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
-# Prepare persistent directories
+# Common development tools
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git \
+        just \
+    && rm -rf /var/lib/apt/lists/*
+
+# Development environment
+ENV BUN_INSTALL=/home/dev/.bun
+ENV PATH="/home/dev/.bun/bin:${PATH}"
+
+# Persistent directories
 RUN mkdir -p \
-    /home/dev/.pi/agent \
-    /home/dev/.local/state/bash \
+        /home/dev/.local/state/bash \
+        /home/dev/.pi/agent \
+        /home/dev/.agents \
     && chown -R dev:dev \
-       /home/dev/.pi \
-       /home/dev/.local
+        /home/dev/.local \
+        /home/dev/.pi \
+        /home/dev/.agents
 
 USER dev
 
-RUN node --version && bun --version
+# Project specification tooling
+RUN bun add -g @fission-ai/openspec@2.2.0
+
+# Pi Coding Agent
+RUN bun add -g --ignore-scripts @earendil-works/pi-coding-agent
+
+# Verify development tools
+RUN git --version \
+    && node --version \
+    && npm --version \
+    && bun --version \
+    && just --version \
+    && openspec --version \
+    && pi --version

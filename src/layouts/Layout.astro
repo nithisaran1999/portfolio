@@ -3,19 +3,21 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, type Project } from '../data/site';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  project?: Project;
 }
 
 const {
   lang,
   title = `${site.name} — ${site.role[lang]}`,
   description = `${site.name} is a ${site.role[lang].toLowerCase()} — ${site.tagline[lang]}`,
+  project,
 } = Astro.props;
 ---
 
@@ -70,7 +72,7 @@ const {
       <div class="absolute top-1/2 right-10 h-96 w-96 rounded-full bg-vivid-turquoise/[0.05] blur-3xl dark:bg-vivid-turquoise/[0.07]"></div>
     </div>
 
-    <Header lang={lang} />
+    <Header lang={lang} project={project} />
     <main id="main">
       <slot />
     </main>

@@ -2,7 +2,7 @@
 import Icon, { type IconName } from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
 import { projects } from '../data/site';
-import { ui, type Lang } from '../i18n/ui';
+import { getProjectPath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -139,35 +139,43 @@ const bannerThemes: {
                 ))}
               </ul>
 
-              {(project.liveUrl || project.sourceUrl) && (
-                <div class="mt-6 flex items-center gap-4 border-t border-line pt-5">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="group/link inline-flex items-center gap-1.5 rounded-xl bg-vivid-blue/10 px-3.5 py-2 text-sm font-semibold text-vivid-blue transition-all hover:bg-vivid-blue hover:text-white"
-                    >
-                      <span>{t.projects.liveDemo}</span>
-                      <Icon
-                        name="arrow-up-right"
-                        class="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                      />
-                    </a>
-                  )}
-                  {project.sourceUrl && (
-                    <a
-                      href={project.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-vivid-blue/40 hover:text-ink dark:hover:text-white"
-                    >
-                      <Icon name="github" class="h-4 w-4" />
-                      {t.projects.source}
-                    </a>
-                  )}
-                </div>
-              )}
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+                <a
+                  href={getProjectPath(lang, project.slug)}
+                  class="group/link inline-flex items-center gap-1.5 rounded-xl bg-vivid-blue px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-vivid-blue/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vivid-blue"
+                >
+                  <span>{t.projects.details}</span>
+                  <Icon
+                    name="arrow-up-right"
+                    class="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                  />
+                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group/link inline-flex items-center gap-1.5 rounded-xl bg-vivid-blue/10 px-3.5 py-2 text-sm font-semibold text-vivid-blue transition-all hover:bg-vivid-blue hover:text-white"
+                  >
+                    <span>{t.projects.liveDemo}</span>
+                    <Icon
+                      name="arrow-up-right"
+                      class="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    />
+                  </a>
+                )}
+                {project.sourceUrl && (
+                  <a
+                    href={project.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-vivid-blue/40 hover:text-ink dark:hover:text-white"
+                  >
+                    <Icon name="github" class="h-4 w-4" />
+                    {t.projects.source}
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         );

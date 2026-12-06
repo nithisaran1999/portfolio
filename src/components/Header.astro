@@ -1,23 +1,31 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
-import { ui, type Lang } from '../i18n/ui';
+import { site, type Project } from '../data/site';
+import { getHomePath, getHomeSectionPath, getProjectPath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  project?: Project;
 }
 
-const { lang } = Astro.props;
+const { lang, project } = Astro.props;
 const t = ui[lang];
 
 const navLinks = [
-  { href: '#about', id: 'about', label: t.nav.about },
-  { href: '#approach', id: 'approach', label: t.nav.how },
-  { href: '#skills', id: 'skills', label: t.nav.skills },
-  { href: '#projects', id: 'projects', label: t.nav.projects },
-  { href: '#experience', id: 'experience', label: t.nav.experience },
-  { href: '#contact', id: 'contact', label: t.nav.contact },
-];
+  { id: 'about', label: t.nav.about },
+  { id: 'approach', label: t.nav.how },
+  { id: 'skills', label: t.nav.skills },
+  { id: 'projects', label: t.nav.projects },
+  { id: 'experience', label: t.nav.experience },
+  { id: 'contact', label: t.nav.contact },
+].map((link) => ({
+  ...link,
+  href: project ? getHomeSectionPath(lang, link.id) : `#${link.id}`,
+}));
+
+const enPath = project ? getProjectPath('en', project.slug) : getHomePath('en');
+const thPath = project ? getProjectPath('th', project.slug) : getHomePath('th');
+const preserveHash = project ? undefined : '';
 
 const langActive =
   'rounded-lg bg-gradient-to-r from-vivid-blue to-vivid-purple px-2.5 py-1 text-xs font-semibold text-white shadow-xs shadow-vivid-blue/25';
@@ -92,8 +100,8 @@ const langInactive =
 
       <!-- Language Switcher (visible on sm+ directly in navbar) -->
       <div class="hidden items-center rounded-xl border border-line bg-surface-2/70 p-0.5 sm:flex">
-        <a href="/" class={lang === 'en' ? langActive : langInactive} data-locale-link>EN</a>
-        <a href="/th/" class={lang === 'th' ? langActive : langInactive} data-locale-link>ไทย</a>
+        <a href={enPath} class={lang === 'en' ? langActive : langInactive} data-locale-link data-preserve-hash={preserveHash}>EN</a>
+        <a href={thPath} class={lang === 'th' ? langActive : langInactive} data-locale-link data-preserve-hash={preserveHash}>ไทย</a>
       </div>
 
       <!-- Mobile & Tablet Hamburger Toggle (< lg) -->
@@ -145,8 +153,8 @@ const langInactive =
           {lang === 'th' ? 'เปลี่ยนภาษา' : 'Language'}
         </span>
         <div class="flex items-center rounded-xl border border-line bg-surface-2 p-0.5">
-          <a href="/" class={lang === 'en' ? langActive : langInactive} data-locale-link>EN</a>
-          <a href="/th/" class={lang === 'th' ? langActive : langInactive} data-locale-link>ไทย</a>
+          <a href={enPath} class={lang === 'en' ? langActive : langInactive} data-locale-link data-preserve-hash={preserveHash}>EN</a>
+          <a href={thPath} class={lang === 'th' ? langActive : langInactive} data-locale-link data-preserve-hash={preserveHash}>ไทย</a>
         </div>
       </div>
     </div>
@@ -227,7 +235,7 @@ const langInactive =
   });
 
   // Preserve the current section anchor when switching language.
-  document.querySelectorAll('[data-locale-link]').forEach((a) => {
+  document.querySelectorAll('[data-locale-link][data-preserve-hash]').forEach((a) => {
     a.addEventListener('click', () => {
       if (window.location.hash) {
         a.setAttribute('href', `${a.getAttribute('href')}${window.location.hash}`);
