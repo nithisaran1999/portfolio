@@ -6,7 +6,7 @@
   },
 
   // User
-  "remoteUser": "dev",
+  "remoteUser": "vscode",
   "updateRemoteUserUID": true,
 
   // Lifecycle
@@ -20,7 +20,7 @@
     "--security-opt=no-new-privileges:true"
   ],
 
-  // Prepare project directories on host
+  // Prepare persistent directories
   "initializeCommand": [
     "mkdir",
     "-p",
@@ -28,28 +28,28 @@
     "/srv/pi/projects/${localWorkspaceFolderBasename}/agents"
   ],
 
-  // Match host and container workspace paths
+  // Workspace
   "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
   "workspaceFolder": "${localWorkspaceFolder}",
 
-  // Container environment
+  // Environment
   "containerEnv": {
-    "PI_CODING_AGENT_DIR": "/home/dev/.pi/agent",
-    "BUN_INSTALL": "/home/dev/.bun",
-    "HISTFILE": "/home/dev/.local/state/bash/history",
+    "PI_CODING_AGENT_DIR": "/home/vscode/.pi/agent",
+    "BUN_INSTALL": "/home/vscode/.bun",
+    "HISTFILE": "/home/vscode/.local/state/bash/history",
     "HISTSIZE": "10000",
     "HISTFILESIZE": "20000"
   },
 
   "mounts": [
     // Shared Pi global configuration
-    "source=/srv/pi/global,target=/home/dev/.pi/agent,type=bind",
+    "source=/srv/pi/global,target=/home/vscode/.pi/agent,type=bind",
 
     // Shared secrets
     "source=/srv/pi/secrets,target=/run/pi-secrets,type=bind,readonly",
 
     // Project-specific agent skills
-    "source=/srv/pi/projects/${localWorkspaceFolderBasename}/agents,target=/home/dev/.agents,type=bind",
+    "source=/srv/pi/projects/${localWorkspaceFolderBasename}/agents,target=/home/vscode/.agents,type=bind",
 
     // Workmux worktrees
     "source=${localWorkspaceFolder}__worktrees,target=${localWorkspaceFolder}__worktrees,type=bind",
@@ -57,14 +57,14 @@
     // Persistent Bun cache
     {
       "source": "${devcontainerId}-bun-install-cache",
-      "target": "/home/dev/.bun/install/cache",
+      "target": "/home/vscode/.bun/install/cache",
       "type": "volume"
     },
 
     // Persistent Bash history
     {
       "source": "${devcontainerId}-bash-history",
-      "target": "/home/dev/.local/state/bash",
+      "target": "/home/vscode/.local/state/bash",
       "type": "volume"
     }
   ],

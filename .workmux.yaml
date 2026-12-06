@@ -3,5 +3,5 @@ window_prefix: "portfolio-"
 nerdfont: true
 
 panes:
-  - command: 'docker exec -it -u dev -w "$PWD" dev-portfolio pi'
+  - command: 'docker exec -it -u vscode -w "$PWD" dev-portfolio pi'
     focus: true

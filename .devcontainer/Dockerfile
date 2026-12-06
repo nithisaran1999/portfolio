@@ -1,44 +1,46 @@
 FROM node:24-trixie-slim AS node-runtime
+FROM oven/bun:1 AS bun-runtime
 
-FROM ghcr.io/bare-devcontainer/bun:1-trixie
+FROM mcr.microsoft.com/devcontainers/base:trixie
 
 USER root
 
-# Node.js runtime and npm
+# Node.js and npm
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 COPY --from=node-runtime /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 
 RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
-# Common development tools
+# Bun runtime
+COPY --from=bun-runtime /usr/local/bin/bun /usr/local/bin/bun
+
+# Standard development tools
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        git \
-        just \
+    && apt-get install -y --no-install-recommends just \
     && rm -rf /var/lib/apt/lists/*
 
 # Development environment
-ENV BUN_INSTALL=/home/dev/.bun
-ENV PATH="/home/dev/.bun/bin:${PATH}"
+ENV BUN_INSTALL=/home/vscode/.bun
+ENV PATH="/home/vscode/.bun/bin:${PATH}"
 
 # Persistent directories
 RUN mkdir -p \
-        /home/dev/.local/state/bash \
-        /home/dev/.pi/agent \
-        /home/dev/.agents \
-    && chown -R dev:dev \
-        /home/dev/.local \
-        /home/dev/.pi \
-        /home/dev/.agents
+        /home/vscode/.local/state/bash \
+        /home/vscode/.pi/agent \
+        /home/vscode/.agents \
+    && chown -R vscode:vscode \
+        /home/vscode/.local \
+        /home/vscode/.pi \
+        /home/vscode/.agents
 
-USER dev
+USER vscode
 
-# Project specification tooling
-RUN bun add -g @fission-ai/openspec@2.2.0
+ENV HOME=/home/vscode
 
-# Pi Coding Agent
-RUN bun add -g --ignore-scripts @earendil-works/pi-coding-agent
+# Standard AI development tools
+RUN bun add -g @fission-ai/openspec@2.2.0 \
+    && bun add -g --ignore-scripts @earendil-works/pi-coding-agent
 
 # Verify development tools
 RUN git --version \
